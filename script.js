@@ -14,7 +14,12 @@ btnpesquisarPokemon.addEventListener("click", event => {
 
     const url = `https://pokeapi.co/api/v2/pokemon/${valorPokemon}`;
     fetch(url)//Dispara uma requisição ao servidor pedindo dados.
-        .then(response => response.json()) //converte a resposta em objeto JS
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Pokémon não encontrado!");
+            }
+            return response.json();
+        })
         .then(data => {
             if (data.erro){
                 alert("O Pokemon digitado será inválido!");
@@ -30,24 +35,31 @@ btnpesquisarPokemon.addEventListener("click", event => {
 });
 
 function atribuirCampos(data) {
-    document.querySelector("#sigla").value = data.tla || "";
+    document.querySelector("#tipo").value =
+        data.types.map(tipo => tipo.type.name).join(", ");
 
-    document.querySelector("#liga").value =
-        data.runningCompetitions?.[0]?.name || "";
+    document.querySelector("#altura").value =
+        (data.height / 10) + " metros";
 
-    document.querySelector("#anofundacao").value = data.founded || "";
+    document.querySelector("#peso").value =
+        (data.weight / 10) + " kg";
 
-    document.querySelector("#estadio").value = data.venue || "";
+    document.querySelector("#poder").value =
+        data.abilities
+            .map(habilidade => habilidade.ability.name)
+            .join(", ");
 
-    document.querySelector("#pais").value = data.area?.name || "";
+    document.querySelector("#resultado").innerHTML =
+        `<img src="${data.sprites.front_default}"
+        alt="${data.name}" width="150">
+        <p>${data.name.toUpperCase()}</p>`;
 }
-btnlimparClube.addEventListener(`click`, (event) => {
+btnlimparPokemon.addEventListener("click", event => {
     event.preventDefault();
-    document.querySelector("#clubeInput").value = "";
-    document.querySelector("#sigla").value = "";
-    document.querySelector("#liga").value = "";
-    document.querySelector("#anofundacao").value = "";
-    document.querySelector("#estadio").value = "";
-    document.querySelector("#pais").value = "";
-    
+    document.querySelector("#pokemonInput").value = "";
+    document.querySelector("#tipo").value = "";
+    document.querySelector("#altura").value = "";
+    document.querySelector("#peso").value = "";
+    document.querySelector("#poder").value = "";
+    document.querySelector("#resultado").innerHTML = "";
 });
