@@ -1,48 +1,53 @@
-const btnpesquisarClube = document.getElementById("btnpesquisar");
-const btnlimparClube = document.getElementById("btnlimpar");
-const resultadoClube = document.getElementById("resultado");
+const btnpesquisarPokemon = document.getElementById("btnpesquisar");
+const btnlimparPokemon = document.getElementById("btnlimpar");
+const resultadoPokemon = document.getElementById("resultado");
 
-btnpesquisarClube.addEventListener("click", event => {
+btnpesquisarPokemon.addEventListener("click", event => {
     event.preventDefault();//impede que o navegador recarregue a página ao clicar no botão.
-    const inputClube = document.getElementById("clubeInput");
-    const valorClube = inputClube.value.trim();//Lê o texto e remove os espaços
+    const inputPokemon = document.getElementById("pokemonInput");
+    const valorPokemon = inputPokemon.value.trim().toLowerCase();//Lê o texto e remove os espaços
 
-    if (valorClube === ""){
-        alert("Por favor, insira um Clube.");
+    if (valorPokemon === ""){
+        alert("Por favor, insira um Pokemon.");
+        return;
     }
 
-    const url = `https://api.football-data.org/v4/teams/${valorClube}`;
+    const url = `https://pokeapi.co/api/v2/pokemon/${valorPokemon}`;
     fetch(url)//Dispara uma requisição ao servidor pedindo dados.
         .then(response => response.json()) //converte a resposta em objeto JS
         .then(data => {
             if (data.erro){
-                alert("O Clube digitado será inválido!");
-                console.error("O Clube digitado está inválido");
+                alert("O Pokemon digitado será inválido!");
+                console.error("O Pokemon digitado está inválido");
             }
             atribuirCampos(data)
         })
 
         .catch(erro => {
-            console.error("Erro ao buscar o Clube");
-            alert("Erro ao Buscar o Clube");
+            console.error("Erro ao buscar o Pokemon");
+            alert("Erro ao Buscar o Pokemon");
         })
 });
 
 function atribuirCampos(data) {
-    document.querySelector("#sigla").value = data.sigla;
-    document.querySelector("#liga").value = data.liga;
-    document.querySelector("#anofundacao").value = data.anoFundacao;
-    document.querySelector("#estadio").value = data.localidade;
-    document.querySelector("#pais").value = data.regiao;
+    document.querySelector("#sigla").value = data.tla || "";
+
+    document.querySelector("#liga").value =
+        data.runningCompetitions?.[0]?.name || "";
+
+    document.querySelector("#anofundacao").value = data.founded || "";
+
+    document.querySelector("#estadio").value = data.venue || "";
+
+    document.querySelector("#pais").value = data.area?.name || "";
 }
-btnlimpar.addEventListener(`click`, (event) => {
+btnlimparClube.addEventListener(`click`, (event) => {
     event.preventDefault();
     document.querySelector("#clubeInput").value = "";
     document.querySelector("#sigla").value = "";
     document.querySelector("#liga").value = "";
     document.querySelector("#anofundacao").value = "";
-    document.querySelector("#cidade").value = "";
-    document.querySelector("#estado").value = "";
+    document.querySelector("#estadio").value = "";
     document.querySelector("#pais").value = "";
     
 });
