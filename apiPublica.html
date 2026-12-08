@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Clubes</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="titulo">Analisar Clube</h1>
+        <form id="clubeform">
+            <div>
+                <label for="clube">Digite o Clube:</label>
+                <input type="text" id="clubeInput" placeholder="Ex: Barcelona">
+            </div>
+            <div>
+                <label for="sigla">Sigla:</label>
+                <input type="text" id="sigla">
+            </div>
+            <div>
+                <label for="liga">Liga:</label>
+                <input type="text"  id="liga">
+            </div>
+            <div>
+                <label for="ano">Ano de Fundação:</label>
+                <input type="text"  id="anofundacao">
+            </div>
+            <div>
+                <label for="estadio">Estádio:</label>
+                <input type="text"  id="estadio">
+            </div>
+            <div>
+                <label for="pais">País:</label>
+                <input type="text"  id="pais">
+            </div>
+            
+            <div id="resultado"></div>
+            <div id="botoes">
+                <button type="submit" id="btnpesquisar">Buscar</button>
+                <button type="submit" id="btnlimpar">Limpar</button>
+            </div>
+            
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
